@@ -526,12 +526,12 @@ onMounted(() => {
     transition: all 0.3s ease;
 
     &.active {
-      border-color: #ff5021;
-      background-color: rgba(255, 80, 33, 0.05);
+      border-color: #16a085;
+      background-color: rgba(22, 160, 133, 0.05);
     }
 
     &:hover {
-      border-color: #ff5021;
+      border-color: #16a085;
     }
 
     .address-info {
@@ -554,7 +554,7 @@ onMounted(() => {
         }
 
         .default-tag {
-          background-color: #ff5021;
+          background-color: #16a085;
           color: #ffffff;
           padding: 2px 8px;
           border-radius: 10px;
@@ -606,11 +606,11 @@ onMounted(() => {
       }
 
       .set-default-btn {
-        color: #ff5000;
-        border-color: #ff5000;
+        color: #16a085;
+        border-color: #16a085;
 
         &:hover {
-          background: #ff5000;
+          background: #16a085;
           color: white;
         }
       }
@@ -629,8 +629,8 @@ onMounted(() => {
     transition: all 0.3s ease;
 
     &:hover {
-      border-color: #ff5021;
-      color: #ff5021;
+      border-color: #16a085;
+      color: #16a085;
     }
 
     .add-icon {
@@ -708,7 +708,7 @@ onMounted(() => {
 
     .product-subtotal {
       font-size: 16px;
-      color: #ff5021;
+      color: #16a085;
       font-weight: bold;
       min-width: 80px;
       text-align: right;
@@ -742,11 +742,11 @@ onMounted(() => {
       }
 
       &:hover {
-        border-color: #ff5021;
+        border-color: #16a085;
       }
 
       input[type="radio"]:checked + .payment-icon {
-        color: #ff5021;
+        color: #16a085;
       }
     }
   }
@@ -775,7 +775,7 @@ onMounted(() => {
         color: #333333;
 
         .total-price {
-          color: #ff5021;
+          color: #16a085;
           font-weight: bold;
           font-size: 18px;
         }
@@ -809,13 +809,13 @@ onMounted(() => {
 
       .total-price {
         font-size: 20px;
-        color: #ff5021;
+        color: #16a085;
         font-weight: bold;
       }
     }
 
     .submit-btn {
-      background: #ff5021;
+      background: #16a085;
       color: white;
       border: none;
       padding: 15px 50px;
@@ -826,7 +826,7 @@ onMounted(() => {
       transition: all 0.2s;
 
       &:hover {
-        background: #e6450d;
+        background: #12806b;
       }
     }
   }
@@ -922,15 +922,15 @@ onMounted(() => {
 .delete-confirm-dialog .el-button--primary,
 .order-confirm-dialog .el-button--primary,
 .payment-confirm-dialog .el-button--primary {
-  background-color: #ff5021;
-  border-color: #ff5021;
+  background-color: #16a085;
+  border-color: #16a085;
 }
 
 .delete-confirm-dialog .el-button--primary:hover,
 .order-confirm-dialog .el-button--primary:hover,
 .payment-confirm-dialog .el-button--primary:hover {
-  background-color: #e6450d;
-  border-color: #e6450d;
+  background-color: #12806b;
+  border-color: #12806b;
 }
 
 .delete-confirm-dialog .el-button--default,

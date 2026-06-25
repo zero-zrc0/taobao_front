@@ -458,7 +458,7 @@ onUnmounted(() => {
 
 .back-btn:hover {
   background: #f5f5f5;
-  color: #ff5021;
+  color: #16a085;
 }
 
 .back-icon {
@@ -585,7 +585,7 @@ onUnmounted(() => {
 }
 
 .username-input:focus {
-  border-color: #ff5021;
+  border-color: #16a085;
 }
 
 /* 字符计数样式 */
@@ -649,7 +649,7 @@ onUnmounted(() => {
 
 /* 选中状态的自定义单选框 */
 .gender-option.active .custom-radio {
-  border-color: #ff5000;
+  border-color: #16a085;
   background-color: white;
 }
 
@@ -663,12 +663,12 @@ onUnmounted(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #ff5000;
+  background-color: #16a085;
 }
 
 .gender-option.active {
-  border-color: #ff5000;
-  background: #fff5f0;
+  border-color: #16a085;
+  background: #e6f7f4;
 }
 
 .gender-label {
@@ -694,7 +694,7 @@ onUnmounted(() => {
 }
 
 .change-date-btn {
-  background: #ff5000;
+  background: #16a085;
   color: white;
   border: none;
   padding: 6px 12px;
@@ -705,7 +705,7 @@ onUnmounted(() => {
 }
 
 .change-date-btn:hover {
-  background: #e04500;
+  background: #12806b;
 }
 
 /* 隐藏的日期输入框 */
@@ -731,8 +731,8 @@ onUnmounted(() => {
 
 .birthday-input:focus {
   outline: none;
-  border-color: #ff5000;
-  box-shadow: 0 0 0 2px rgba(255, 80, 0, 0.1);
+  border-color: #16a085;
+  box-shadow: 0 0 0 2px rgba(22, 160, 133, 0.1);
 }
 
 /* 手机号码输入框样式 */
@@ -748,8 +748,8 @@ onUnmounted(() => {
 
 .phone-input:focus {
   outline: none;
-  border-color: #ff5000;
-  box-shadow: 0 0 0 2px rgba(255, 80, 0, 0.1);
+  border-color: #16a085;
+  box-shadow: 0 0 0 2px rgba(22, 160, 133, 0.1);
 }
 
 /* 邮箱输入框样式 */
@@ -765,8 +765,8 @@ onUnmounted(() => {
 
 .email-input:focus {
   outline: none;
-  border-color: #ff5000;
-  box-shadow: 0 0 0 2px rgba(255, 80, 0, 0.1);
+  border-color: #16a085;
+  box-shadow: 0 0 0 2px rgba(22, 160, 133, 0.1);
 }
 
 
@@ -778,7 +778,7 @@ onUnmounted(() => {
 }
 
 .save-btn {
-  background: linear-gradient(135deg, #ff5021 0%, #ff7b50 100%);
+  background: linear-gradient(135deg, #16a085 0%, #38b39a 100%);
   color: white;
   border: none;
   padding: 12px 30px;
@@ -792,7 +792,7 @@ onUnmounted(() => {
 
 .save-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(255, 80, 33, 0.3);
+  box-shadow: 0 4px 12px rgba(22, 160, 133, 0.3);
 }
 
 .cancel-btn {

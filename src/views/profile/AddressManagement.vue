@@ -68,7 +68,7 @@
       </button>
     </div>
 
-    <!-- 淘宝风格地址编辑弹窗 -->
+    <!-- 地址编辑弹窗 -->
     <div class="address-editor-overlay" v-if="showEditor">
         <div class="editor-content">
           <AddressEditor
@@ -259,7 +259,7 @@ onMounted(() => {
   padding-bottom: 80px;
 }
 
-/* 页面头部样式 - 淘宝风格 */
+/* 页面头部样式 */
 .page-header {
   background: white;
   border-bottom: 1px solid #e8e8e8;
@@ -291,7 +291,7 @@ onMounted(() => {
 
 .back-btn:hover {
   background: #f5f5f5;
-  color: #ff5000;
+  color: #16a085;
 }
 
 .back-icon {
@@ -309,7 +309,7 @@ onMounted(() => {
   flex: 1;
 }
 
-/* 地址列表样式 - 淘宝风格 */
+/* 地址列表样式 */
 .address-list {
   max-width: 1200px;
   margin: 0 auto;
@@ -328,12 +328,12 @@ onMounted(() => {
 
 .address-item:hover {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  border-color: #ff5000;
+  border-color: #16a085;
 }
 
 .address-item.default-address {
-  border-color: #ff5000;
-  background: rgba(255, 80, 0, 0.02);
+  border-color: #16a085;
+  background: rgba(22, 160, 133, 0.02);
 }
 
 .address-item.default-address::before {
@@ -343,7 +343,7 @@ onMounted(() => {
   top: 0;
   bottom: 0;
   width: 4px;
-  background: #ff5000;
+  background: #16a085;
   border-radius: 8px 0 0 8px;
 }
 
@@ -371,7 +371,7 @@ onMounted(() => {
 }
 
 .default-tag {
-  background: #ff5000;
+  background: #16a085;
   color: white;
   font-size: 12px;
   padding: 2px 8px;
@@ -427,12 +427,12 @@ onMounted(() => {
 }
 
 .set-default-btn {
-  color: #ff5000;
-  border-color: #ff5000;
+  color: #16a085;
+  border-color: #16a085;
 }
 
 .set-default-btn:hover {
-  background: #ff5000;
+  background: #16a085;
   color: white;
 }
 
@@ -463,7 +463,7 @@ onMounted(() => {
   color: #999;
 }
 
-/* 添加地址按钮 - 淘宝风格 */
+/* 添加地址按钮 */
 .add-address-section {
   position: fixed;
   bottom: 0;
@@ -477,7 +477,7 @@ onMounted(() => {
 
 .add-address-btn {
   width: 100%;
-  background: linear-gradient(135deg, #ff5000 0%, #ff7a33 100%);
+  background: linear-gradient(135deg, #16a085 0%, #38b39a 100%);
   color: white;
   border: none;
   padding: 14px;
@@ -490,12 +490,12 @@ onMounted(() => {
   justify-content: center;
   gap: 8px;
   transition: all 0.3s;
-  box-shadow: 0 2px 8px rgba(255, 80, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(22, 160, 133, 0.3);
 }
 
 .add-address-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(255, 80, 0, 0.4);
+  box-shadow: 0 4px 12px rgba(22, 160, 133, 0.4);
 }
 
 .add-address-btn:active {
@@ -511,7 +511,7 @@ onMounted(() => {
   font-size: 16px;
 }
 
-/* 淘宝风格地址编辑弹窗 */
+/* 地址编辑弹窗 */
 .address-editor-overlay {
   position: fixed;
   top: 0;
@@ -543,7 +543,7 @@ onMounted(() => {
   align-items: center;
   padding: 20px;
   border-bottom: 1px solid #e8e8e8;
-  background: linear-gradient(135deg, #ff5000 0%, #ff7a33 100%);
+  background: linear-gradient(135deg, #16a085 0%, #38b39a 100%);
   color: white;
 }
 

@@ -246,8 +246,8 @@ const handleSubmit = () => {
   
   &:focus {
     outline: none;
-    border-color: #ff5021;
-    box-shadow: 0 0 0 2px rgba(255, 80, 33, 0.1);
+    border-color: #16a085;
+    box-shadow: 0 0 0 2px rgba(22, 160, 133, 0.1);
   }
   
   &::placeholder {
@@ -278,7 +278,7 @@ const handleSubmit = () => {
   
   &:focus {
     outline: none;
-    border-color: #ff5021;
+    border-color: #16a085;
   }
 }
 
@@ -310,9 +310,9 @@ const handleSubmit = () => {
   transition: all 0.2s;
   
   .tag-radio:checked + & {
-    border-color: #ff5021;
-    background: rgba(255, 80, 33, 0.1);
-    color: #ff5021;
+    border-color: #16a085;
+    background: rgba(22, 160, 133, 0.1);
+    color: #16a085;
   }
 }
 
@@ -340,8 +340,8 @@ const handleSubmit = () => {
   position: relative;
   
   .checkbox-input:checked + & {
-    background: #ff5021;
-    border-color: #ff5021;
+    background: #16a085;
+    border-color: #16a085;
     
     &::after {
       content: '✓';
@@ -384,7 +384,7 @@ const handleSubmit = () => {
 }
 
 .btn-submit {
-  background: #ff5021;
+  background: #16a085;
   color: white;
   
   &:hover {

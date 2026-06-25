@@ -295,7 +295,7 @@ const handleCategoryClick = async (category: { id: number; name: string }) => {
 <template>
   <div class="home-page">
     <header class="header">
-      <h1>欢迎来到淘宝首页</h1>
+      <h1>欢迎来到悦购商城</h1>
       <div class="header-actions">
         <router-link to="/merchant/auth" class="auth-btn merchant-btn">商家入口</router-link>
         <template v-if="!userStore.isLoggedIn">
@@ -400,7 +400,7 @@ const handleCategoryClick = async (category: { id: number; name: string }) => {
       </div>
       
       <div class="footer-bottom">
-        <p>&copy; 2025 仲恺602 版权所有</p>
+        <p>&copy; 2026 悦购商城 · 课程设计项目</p>
       </div>
     </footer>
   </div>
@@ -410,7 +410,7 @@ const handleCategoryClick = async (category: { id: number; name: string }) => {
 @use "sass:color";
 
 // 首页组件局部样式
-$primary-color: #ff5000;
+$primary-color: #16a085;
 $text-primary: #333;
 $text-secondary: #666;
 $border-color: #ddd;
@@ -773,7 +773,7 @@ $white: #fff;
               font-size: 14px;
               
               &:hover {
-                color: #ff5000;
+                color: $primary-color;
               }
             }
           }

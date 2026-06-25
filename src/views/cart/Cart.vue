@@ -379,7 +379,7 @@ const saveChanges = async () => {
   }
 
   .go-shopping {
-    background-color: #ff5021;
+    background-color: #16a085;
     color: #ffffff;
     border: none;
     border-radius: 4px;
@@ -389,7 +389,7 @@ const saveChanges = async () => {
     transition: background-color 0.3s;
     
     &:hover {
-      background-color: #e6450d;
+      background-color: #12806b;
     }
   }
 }
@@ -470,7 +470,7 @@ const saveChanges = async () => {
         text-decoration: none;
         
         &:hover {
-          color: #ff5021;
+          color: #16a085;
           text-decoration: underline;
         }
       }
@@ -531,7 +531,7 @@ const saveChanges = async () => {
     text-align: left;
     padding-left: 10px;
     font-size: 14px;
-    color: #ff5021;
+    color: #16a085;
     font-weight: bold;
   }
   
@@ -547,9 +547,9 @@ const saveChanges = async () => {
     transition: all 0.3s;
     
     &:hover {
-      background-color: #ff5021;
+      background-color: #16a085;
       color: #ffffff;
-      border-color: #ff5021;
+      border-color: #16a085;
     }
   }
 }
@@ -583,7 +583,7 @@ const saveChanges = async () => {
     color: #666666;
 
     .selected-count {
-      color: #ff5021;
+      color: #16a085;
       font-weight: bold;
     }
   }
@@ -599,7 +599,7 @@ const saveChanges = async () => {
 
     .total-price {
       font-size: 18px;
-      color: #ff5021;
+      color: #16a085;
       font-weight: bold;
     }
   }
@@ -621,7 +621,7 @@ const saveChanges = async () => {
   }
 
   .checkout-btn {
-    background-color: #ff5021;
+    background-color: #16a085;
     color: #ffffff;
     border: none;
     border-radius: 4px;
@@ -632,7 +632,7 @@ const saveChanges = async () => {
     margin-left: 10px;
     
     &:hover {
-      background-color: #e6450d;
+      background-color: #12806b;
     }
   }
 }
@@ -678,8 +678,8 @@ const saveChanges = async () => {
   }
 
   input[type="checkbox"]:checked + .checkbox-custom {
-    background-color: #ff5021;
-    border-color: #ff5021;
+    background-color: #16a085;
+    border-color: #16a085;
 
     &::after {
       display: block;

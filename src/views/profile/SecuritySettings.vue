@@ -228,7 +228,7 @@ onMounted(() => {
 
 .back-btn:hover {
   background: #f5f5f5;
-  color: #ff5021;
+  color: #16a085;
 }
 
 .back-icon {
@@ -315,7 +315,7 @@ onMounted(() => {
 }
 
 .modify-btn {
-  background: #ff5021;
+  background: #16a085;
   color: white;
   border: none;
   padding: 8px 16px;
@@ -326,7 +326,7 @@ onMounted(() => {
 }
 
 .modify-btn:hover {
-  background: #ff3a00;
+  background: #12806b;
   transform: translateY(-1px);
 }
 
@@ -440,7 +440,7 @@ onMounted(() => {
 }
 
 .form-input:focus {
-  border-color: #ff5021;
+  border-color: #16a085;
 }
 
 .password-rules {
@@ -511,7 +511,7 @@ onMounted(() => {
 }
 
 .btn-submit {
-  background: #ff5021;
+  background: #16a085;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -522,7 +522,7 @@ onMounted(() => {
 }
 
 .btn-submit:hover:not(:disabled) {
-  background: #ff3a00;
+  background: #12806b;
   transform: translateY(-1px);
 }
 
@@ -547,7 +547,7 @@ onMounted(() => {
 }
 
 .phone-input:focus {
-  border-color: #ff5021;
+  border-color: #16a085;
 }
 
 .email-input {
@@ -561,7 +561,7 @@ onMounted(() => {
 }
 
 .email-input:focus {
-  border-color: #ff5021;
+  border-color: #16a085;
 }
 
 /* 操作按钮区域 */
@@ -571,7 +571,7 @@ onMounted(() => {
 }
 
 .save-btn {
-  background: linear-gradient(135deg, #ff5021 0%, #ff7b50 100%);
+  background: linear-gradient(135deg, #16a085 0%, #38b39a 100%);
   color: white;
   border: none;
   padding: 12px 30px;
@@ -585,7 +585,7 @@ onMounted(() => {
 
 .save-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(255, 80, 33, 0.3);
+  box-shadow: 0 4px 12px rgba(22, 160, 133, 0.3);
 }
 
 .cancel-btn {
@@ -617,7 +617,7 @@ onMounted(() => {
 }
 
 .send-code-btn {
-  background: #ff5021;
+  background: #16a085;
   color: white;
   border: none;
   padding: 12px 16px;
@@ -630,7 +630,7 @@ onMounted(() => {
 }
 
 .send-code-btn:hover:not(:disabled) {
-  background: #ff3a00;
+  background: #12806b;
   transform: translateY(-1px);
 }
 
@@ -679,7 +679,7 @@ onMounted(() => {
 }
 
 .form-input:focus {
-  border-color: #ff5021;
+  border-color: #16a085;
 }
 
 .password-rules {

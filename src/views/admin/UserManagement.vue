@@ -545,7 +545,7 @@ onMounted(() => {
 .stat-value {
   font-size: 24px;
   font-weight: 600;
-  color: #ff5021;
+  color: #16a085;
   margin-bottom: 5px;
 }
 
@@ -618,7 +618,7 @@ onMounted(() => {
       
       &.is-focus {
         box-shadow: none !important;
-        border-color: #ff5000 !important;
+        border-color: #16a085 !important;
       }
     }
   }

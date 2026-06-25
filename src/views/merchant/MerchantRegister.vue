@@ -189,8 +189,8 @@ const goBack = () => {
 
 .back-btn:hover {
   background: #f8f8f8;
-  border-color: #ff5021;
-  color: #ff5021;
+  border-color: #16a085;
+  color: #16a085;
   transform: translateY(-1px);
 }
 
@@ -252,8 +252,8 @@ const goBack = () => {
 
 .form-group input:focus {
   outline: none;
-  border-color: #ff5021;
-  box-shadow: 0 0 0 2px rgba(255, 80, 33, 0.1);
+  border-color: #16a085;
+  box-shadow: 0 0 0 2px rgba(22, 160, 133, 0.1);
 }
 
 .password-toggle {
@@ -267,14 +267,14 @@ const goBack = () => {
 }
 
 .password-toggle:hover {
-  color: #ff5021;
+  color: #16a085;
 }
 
 /* 提交按钮样式 */
 .submit-btn {
   width: 100%;
   padding: 14px;
-  background: #ff5021;
+  background: #16a085;
   color: white;
   border: none;
   border-radius: 6px;
@@ -285,7 +285,7 @@ const goBack = () => {
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: #ff3a00;
+  background: #12806b;
   transform: translateY(-1px);
 }
 
@@ -310,7 +310,7 @@ const goBack = () => {
 }
 
 .auth-footer a {
-  color: #ff5021;
+  color: #16a085;
   text-decoration: none;
   font-weight: 500;
 }

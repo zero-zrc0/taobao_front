@@ -1,13 +1,13 @@
-/* Element Plus 主题色覆盖 */
+/* Element Plus 主题色覆盖 - 悦购商城 */
 :root {
-  --el-color-primary: #ff5000;
-  --el-color-primary-light-3: #ff7d33;
-  --el-color-primary-light-5: #ff9a66;
-  --el-color-primary-light-7: #ffb899;
-  --el-color-primary-light-8: #ffd6cc;
-  --el-color-primary-light-9: #fff2ec;
-  --el-color-primary-dark-2: #e64800;
-  
+  --el-color-primary: #16a085;
+  --el-color-primary-light-3: #38b39a;
+  --el-color-primary-light-5: #62bfac;
+  --el-color-primary-light-7: #a3dfd0;
+  --el-color-primary-light-8: #c5ebe2;
+  --el-color-primary-light-9: #e6f7f4;
+  --el-color-primary-dark-2: #12806b;
+
   /* 成功、警告、危险等颜色也可以根据需要进行调整 */
   --el-color-success: #67c23a;
   --el-color-warning: #e6a23c;

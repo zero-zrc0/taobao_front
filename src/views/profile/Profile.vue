@@ -99,7 +99,7 @@ const avatarUrl = ref(defaultAvatar)
 
 // 计算属性：显示用户名或默认名称
 const displayName = computed(() => {
-  return userStore.userInfo?.username || userStore.userInfo?.account || '淘宝用户'
+  return userStore.userInfo?.username || userStore.userInfo?.account || '悦购用户'
 })
 
 // 存储订单统计数据
@@ -217,7 +217,7 @@ const confirmLogout = async () => {
 
 /* 用户信息头部样式 */
 .profile-header {
-  background: linear-gradient(135deg, #ff5021 0%, #ff7b50 100%);
+  background: linear-gradient(135deg, #16a085 0%, #38b39a 100%);
   color: white;
   padding: 20px;
   border-radius: 0 0 20px 20px;
@@ -334,7 +334,7 @@ const confirmLogout = async () => {
   position: absolute;
   top: 0;
   right: 0;
-  background: #ff5021;
+  background: #16a085;
   color: white;
   font-size: 10px;
   padding: 2px 6px;
@@ -390,8 +390,8 @@ const confirmLogout = async () => {
   width: 30%;
   margin: 0 auto;
   background: white;
-  border: 1px solid #ff5021;
-  color: #ff5021;
+  border: 1px solid #16a085;
+  color: #16a085;
   padding: 12px 16px;
   border-radius: 8px;
   display: flex;
@@ -404,15 +404,15 @@ const confirmLogout = async () => {
 }
 
 .logout-btn:hover {
-  background: #ff5021;
+  background: #16a085;
   color: white;
   transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(255, 80, 33, 0.3);
+  box-shadow: 0 2px 8px rgba(22, 160, 133, 0.3);
 }
 
 .logout-btn:active {
   transform: translateY(0);
-  box-shadow: 0 1px 4px rgba(255, 80, 33, 0.3);
+  box-shadow: 0 1px 4px rgba(22, 160, 133, 0.3);
 }
 
 .logout-icon {

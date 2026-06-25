@@ -507,7 +507,7 @@ onMounted(() => {
 
 .back-btn:hover {
   background: #f5f5f5;
-  color: #ff5021;
+  color: #16a085;
 }
 
 .back-btn:focus,
@@ -562,12 +562,12 @@ onMounted(() => {
 }
 
 .filter-tab.active {
-  color: #ff5021;
-  border-bottom-color: #ff5021;
+  color: #16a085;
+  border-bottom-color: #16a085;
 }
 
 .filter-tab:hover {
-  color: #ff5021;
+  color: #16a085;
 }
 
 .filter-tab:focus,
@@ -602,7 +602,7 @@ onMounted(() => {
 }
 
 .go-shopping-btn {
-  background: #ff5021;
+  background: #16a085;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -614,7 +614,7 @@ onMounted(() => {
 }
 
 .go-shopping-btn:hover {
-  background: #ff3a00;
+  background: #12806b;
 }
 
 .go-shopping-btn:focus,
@@ -680,7 +680,7 @@ onMounted(() => {
 }
 
 .order-status-badge.refund {
-  background: #fff2e8;
+  background: #e6f7f4;
   color: #fa541c;
 }
 
@@ -738,7 +738,7 @@ onMounted(() => {
 
 .product-price {
   font-size: 14px;
-  color: #ff5021;
+  color: #16a085;
   font-weight: 600;
 }
 
@@ -809,15 +809,15 @@ onMounted(() => {
 }
 
 .action-btn.primary {
-  background: #ff5021;
+  background: #16a085;
   color: white;
-  border-color: #ff5021;
+  border-color: #16a085;
 }
 
 .action-btn.secondary {
   background: white;
-  color: #ff5021;
-  border-color: #ff5021;
+  color: #16a085;
+  border-color: #16a085;
 }
 
 .action-btn:hover {
@@ -826,12 +826,12 @@ onMounted(() => {
 }
 
 .action-btn.primary:hover {
-  background: #ff3a00;
-  border-color: #ff3a00;
+  background: #12806b;
+  border-color: #12806b;
 }
 
 .action-btn.secondary:hover {
-  background: #fff2e8;
+  background: #e6f7f4;
 }
 
 /* 移除按钮焦点边框 */

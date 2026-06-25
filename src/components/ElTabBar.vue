@@ -94,13 +94,13 @@ const handleTabClick = (path: string) => {
         white-space: nowrap; // 防止文字换行
         
         &.is-active {
-          color: #ff5000;
+          color: #16a085;
           font-weight: bold;
         }
       }
-      
+
       .el-tabs__active-bar {
-        background-color: #ff5000; // 将激活的Tab进度条颜色改为橙色
+        background-color: #16a085; // 将激活的Tab进度条颜色改为悦购主题色
       }
     }
     

@@ -480,7 +480,7 @@ onMounted(() => {
 
 <style scoped lang="scss">
 
-// 淘宝商品详情页样式
+// 商品详情页样式
 .product-detail-page {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   background-color: #f5f5f5;
@@ -580,7 +580,7 @@ onMounted(() => {
         transition: border-color 0.3s;
         
         &.active {
-          border-color: #ff5021;
+          border-color: #16a085;
         }
         
         img {
@@ -628,14 +628,14 @@ onMounted(() => {
         
         .price-symbol {
           font-size: 16px;
-          color: #ff5021;
+          color: #16a085;
           margin-right: 2px;
         }
         
         .price-value {
           font-size: 30px;
           font-weight: bold;
-          color: #ff5021;
+          color: #16a085;
         }
       }
       
@@ -680,13 +680,13 @@ onMounted(() => {
             transition: all 0.3s;
             
             &:hover {
-              border-color: #ff5021;
+              border-color: #16a085;
             }
             
             &.active {
-              border-color: #ff5021;
-              color: #ff5021;
-              background-color: rgba(255, 80, 33, 0.05);
+              border-color: #16a085;
+              color: #16a085;
+              background-color: rgba(22, 160, 133, 0.05);
             }
           }
         }
@@ -784,7 +784,7 @@ onMounted(() => {
       }
       
       .buy-now-btn {
-        background-color: #ff5021;
+        background-color: #16a085;
         color: #ffffff;
       }
     }
@@ -803,7 +803,7 @@ onMounted(() => {
         color: #333333;
         margin-bottom: 20px;
         padding-bottom: 15px;
-        border-bottom: 2px solid #ff5021;
+        border-bottom: 2px solid #16a085;
         font-weight: 600;
       }
       
@@ -935,7 +935,7 @@ onMounted(() => {
           
           .rec-product-price {
             font-size: 16px;
-            color: #ff5021;
+            color: #16a085;
             font-weight: 500;
           }
         }

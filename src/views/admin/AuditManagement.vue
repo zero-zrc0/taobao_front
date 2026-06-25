@@ -304,8 +304,8 @@ onMounted(() => {
 }
 
 .audit-item:hover {
-  border-color: #ff5021;
-  box-shadow: 0 2px 8px rgba(255, 80, 33, 0.1);
+  border-color: #16a085;
+  box-shadow: 0 2px 8px rgba(22, 160, 133, 0.1);
 }
 
 .audit-item.pending {

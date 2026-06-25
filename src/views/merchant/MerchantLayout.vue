@@ -4,8 +4,8 @@
     <header class="header">
       <div class="header-left">
         <div class="logo">
-          <img :src="shopLogoUrl" :alt="shopInfo?.shopName || '淘宝商家后台'" />
-          <span class="shop-name">{{ shopInfo?.shopName || '淘宝商家后台' }}</span>
+          <img :src="shopLogoUrl" :alt="shopInfo?.shopName || '悦购商家后台'" />
+          <span class="shop-name">{{ shopInfo?.shopName || '悦购商家后台' }}</span>
         </div>
         <div class="search-box">
           <el-input
@@ -158,7 +158,7 @@ onMounted(async () => {
 @use "sass:color";
 
 // 使用客户端相同的颜色主题
-$primary-color: #ff5000;
+$primary-color: #16a085;
 $text-primary: #333;
 $text-secondary: #666;
 $border-color: #ddd;

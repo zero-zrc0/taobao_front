@@ -366,12 +366,12 @@ const goToHome = () => {
 
 .form-group input:focus {
   outline: none;
-  border-color: #ff5021;
-  box-shadow: 0 0 0 2px rgba(255, 80, 33, 0.1);
+  border-color: #16a085;
+  box-shadow: 0 0 0 2px rgba(22, 160, 133, 0.1);
 }
 
 .error-message {
-  color: #ff5021;
+  color: #16a085;
   font-size: 12px;
   margin-top: 4px;
 }
@@ -387,7 +387,7 @@ const goToHome = () => {
 }
 
 .password-toggle:hover {
-  color: #ff5021;
+  color: #16a085;
 }
 
 
@@ -413,15 +413,15 @@ const goToHome = () => {
 }
 
 .agreement.required {
-  color: #ff5021;
+  color: #16a085;
 }
 
 .agreement.required .agreement-label {
-  color: #ff5021;
+  color: #16a085;
 }
 
 .agreement.required .agreement-text {
-  color: #ff5021;
+  color: #16a085;
 }
 
 .agreement-label input[type="checkbox"] {
@@ -444,7 +444,7 @@ const goToHome = () => {
   transform: translate(-50%, -50%) rotate(45deg);
   width: 5px;
   height: 10px;
-  border: solid #ff5021;
+  border: solid #16a085;
   border-width: 0 2px 2px 0;
   display: block;
 }
@@ -456,7 +456,7 @@ const goToHome = () => {
 }
 
 .agreement-link {
-  color: #ff5021;
+  color: #16a085;
   text-decoration: none;
   font-size: 14px;
   white-space: nowrap;
@@ -470,7 +470,7 @@ const goToHome = () => {
 .submit-btn {
   width: 100%;
   padding: 14px;
-  background: #ff5021;
+  background: #16a085;
   color: white;
   border: none;
   border-radius: 6px;
@@ -481,7 +481,7 @@ const goToHome = () => {
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: #ff3a00;
+  background: #12806b;
   transform: translateY(-1px);
 }
 
@@ -506,7 +506,7 @@ const goToHome = () => {
 }
 
 .auth-footer a {
-  color: #ff5021;
+  color: #16a085;
   text-decoration: none;
   font-weight: 500;
 }

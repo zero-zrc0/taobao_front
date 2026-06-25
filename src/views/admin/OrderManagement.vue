@@ -488,7 +488,7 @@ onMounted(() => {
 
 .product-price {
   font-size: 12px;
-  color: #ff5000;
+  color: #16a085;
 }
 
 .shipping-info .address {
@@ -498,7 +498,7 @@ onMounted(() => {
 
 .amount-info .total-amount {
   font-weight: 600;
-  color: #ff5000;
+  color: #16a085;
 }
 
 .action-buttons {

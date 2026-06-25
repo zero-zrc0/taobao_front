@@ -247,7 +247,7 @@ const formatTime = (timeStr: string) => {
 @use "sass:color";
 
 // 使用客户端相同的颜色主题
-$primary-color: #ff5000;
+$primary-color: #16a085;
 $text-primary: #333;
 $text-secondary: #666;
 $border-color: #ddd;
