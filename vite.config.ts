@@ -19,7 +19,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://47.118.20.132:8085',
+        target: 'http://localhost:8085',
         changeOrigin: true,
         rewrite: (path) => path
       },
