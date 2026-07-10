@@ -4,12 +4,14 @@ import { useRoute, useRouter } from 'vue-router'
 import { getProductDetail } from '@/api/modules/product'
 import { addCartItem } from '@/api/modules/cart'
 import { useCartCheckoutStore } from '@/stores/cartCheckout'
+import { useUserStore } from '@/stores/user'
 import type { Product, ProductSku } from '@/types/product'
 import type { AddToCartParams } from '@/types/cart'
 
 // 路由信息
 const route = useRoute()
 const router = useRouter()
+const userStore = useUserStore()
 const productId = computed(() => route.params.id as string)
 
 // 图片基础URL
@@ -154,6 +156,12 @@ const selectSpec = (specName: string, option: string) => {
 
 // 加入购物车
 const addToCart = async () => {
+  if (!userStore.isLoggedIn) {
+    alert('请先登录后再加入购物车')
+    router.push('/login')
+    return
+  }
+
   // 检查是否有商品数据
   if (!product.value.id) {
     alert('商品信息加载失败，请稍后重试~')
@@ -190,9 +198,9 @@ const addToCart = async () => {
     await addCartItem(params)
     // 添加成功提示
     alert('商品已成功添加到购物车！')
-  } catch (error) {
+  } catch (error: any) {
     console.error('添加到购物车失败:', error)
-    alert('添加到购物车失败，请稍后重试~')
+    alert(error.message || '添加到购物车失败，请稍后重试~')
   }
 }
 

@@ -150,13 +150,13 @@
             :on-success="handleMainImageSuccess"
             :on-remove="handleMainImageRemove"
             :on-error="handleImageError"
-            :limit="1"
+            :limit="9"
             :file-list="mainImageUrls.map(url => ({ url, name: 'main-image' }))"
           >
             <el-icon><Plus /></el-icon>
             <template #tip>
               <div class="el-upload__tip">
-                建议尺寸：800x800像素，只能上传1张主图
+                建议尺寸：800x800像素，最多上传9张主图
               </div>
             </template>
           </el-upload>
@@ -172,13 +172,13 @@
             :on-success="handleDetailImageSuccess"
             :on-remove="handleDetailImageRemove"
             :on-error="handleImageError"
-            :limit="1"
+            :limit="9"
             :file-list="detailImageUrls.map(url => ({ url, name: 'detail-image' }))"
           >
             <el-icon><Plus /></el-icon>
             <template #tip>
               <div class="el-upload__tip">
-                建议尺寸：宽度800像素，高度自适应，只能上传1张详情图
+                建议尺寸：宽度800像素，高度自适应，最多上传9张详情图
               </div>
             </template>
           </el-upload>
@@ -407,7 +407,9 @@ const handleMainImageSuccess = (response: any, _file: any, _fileList: any[]) => 
     if (imagePath) {
       // 将相对路径转换为完整URL
       const fullUrl = getFullImageUrl(imagePath)
-      mainImageUrls.value = [fullUrl]
+      if (!mainImageUrls.value.includes(fullUrl)) {
+        mainImageUrls.value.push(fullUrl)
+      }
       ElMessage.success('主图上传成功')
     }
   } else {
@@ -416,8 +418,8 @@ const handleMainImageSuccess = (response: any, _file: any, _fileList: any[]) => 
 }
 
 // 主图删除处理
-const handleMainImageRemove = (_file: any, _fileList: any[]) => {
-  mainImageUrls.value = []
+const handleMainImageRemove = (file: any, _fileList: any[]) => {
+  mainImageUrls.value = mainImageUrls.value.filter(url => url !== file.url)
 }
 
 // 详情图上传成功处理
@@ -427,7 +429,9 @@ const handleDetailImageSuccess = (response: any, _file: any, _fileList: any[]) =
     if (imagePath) {
       // 将相对路径转换为完整URL
       const fullUrl = getFullImageUrl(imagePath)
-      detailImageUrls.value = [fullUrl]
+      if (!detailImageUrls.value.includes(fullUrl)) {
+        detailImageUrls.value.push(fullUrl)
+      }
       ElMessage.success('详情图上传成功')
     }
   } else {
@@ -436,8 +440,8 @@ const handleDetailImageSuccess = (response: any, _file: any, _fileList: any[]) =
 }
 
 // 详情图删除处理
-const handleDetailImageRemove = (_file: any, _fileList: any[]) => {
-  detailImageUrls.value = []
+const handleDetailImageRemove = (file: any, _fileList: any[]) => {
+  detailImageUrls.value = detailImageUrls.value.filter(url => url !== file.url)
 }
 
 // 图片上传错误处理

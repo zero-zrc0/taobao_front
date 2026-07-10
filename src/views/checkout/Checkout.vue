@@ -3,10 +3,10 @@ import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import AddressEditor, { type AddressFormData } from '@/components/AddressEditor.vue';
-import { getAddressList, updateAddress, deleteAddress, setDefaultAddress } from '@/api/modules/address';
+import { addAddress, getAddressList, updateAddress, deleteAddress, setDefaultAddress } from '@/api/modules/address';
 import { createOrder, updateOrderStatus } from '@/api/modules/order';
 import { useCartCheckoutStore } from '@/stores/cartCheckout';
-import type { Address, UpdateAddressRequest } from '@/types/address'
+import type { Address, CreateAddressRequest, UpdateAddressRequest } from '@/types/address'
 
 // 结算商品类型定义
 interface CheckoutItem {
@@ -87,6 +87,11 @@ const editAddress = (address: Address) => {
   showAddressEditor.value = true;
 };
 
+const addNewAddress = () => {
+  editingAddress.value = undefined;
+  showAddressEditor.value = true;
+};
+
 
 
 // 处理地址提交
@@ -108,6 +113,25 @@ const handleAddressSubmit = async (formData: AddressFormData) => {
         await fetchAddresses(); // 重新加载地址列表
       } else {
         ElMessage.error(response.msg || '地址修改失败');
+      }
+    } else {
+      const createData: CreateAddressRequest = {
+        fullAddress: formData.fullAddress,
+        recipientName: formData.recipientName,
+        phone: formData.phone,
+        isDefault: formData.isDefault
+      };
+      const response = await addAddress(createData);
+      if (response.code === 200) {
+        ElMessage.success('地址添加成功');
+        await fetchAddresses();
+        selectedAddress.value = response.data || addresses.value.find(address =>
+          address.recipientName === createData.recipientName &&
+          address.phone === createData.phone &&
+          address.fullAddress === createData.fullAddress
+        ) || selectedAddress.value;
+      } else {
+        ElMessage.error(response.msg || '地址添加失败');
       }
     }
   } catch (error) {
@@ -366,6 +390,9 @@ onMounted(() => {
             </button>
           </div>
         </div>
+        <button type="button" class="add-address" @click="addNewAddress">
+          添加新地址
+        </button>
       </div>
     </div>
 
