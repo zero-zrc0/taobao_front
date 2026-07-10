@@ -24,7 +24,7 @@ export default defineConfig({
         rewrite: (path) => path
       },
       '/oss': {
-        target: 'https://taobao-hqh.oss-cn-beijing.aliyuncs.com',
+        target: 'https://taobao-web.oss-cn-beijing.aliyuncs.com',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/oss/, '')
       }

@@ -52,21 +52,28 @@ const selectedSku = computed(() => {
   return matchedSku || null
 })
 
-// 计算完整的图片URL列表（只包含当前选中SKU的图片）
-const fullImages = computed(() => {
-  // 如果没有选中的SKU，返回空数组
-  if (!selectedSku.value || !selectedSku.value.skuImage) {
+const resolveImageUrl = (imagePath: string) => {
+  if (!imagePath) return ''
+  return imagePath.startsWith('http://') || imagePath.startsWith('https://')
+    ? imagePath
+    : `${imageBaseUrl}${imagePath}`
+}
+
+const productMainImages = computed(() => {
+  try {
+    const images = JSON.parse(product.value.mainImages || '[]')
+    return Array.isArray(images) ? images.map(resolveImageUrl).filter(Boolean) : []
+  } catch {
     return []
   }
-  
-  // 只获取当前选中SKU的图片
-  const skuImage = selectedSku.value.skuImage
-  
-  // 拼接完整URL
-  const fullUrl = skuImage.startsWith('http') ? skuImage : imageBaseUrl + skuImage
-  
-  // 返回包含单张图片的数组，以保持与原代码的一致性
-  return [fullUrl]
+})
+
+// SKU 图片优先；未上传 SKU 图片时回退到商品主图。
+const fullImages = computed(() => {
+  if (selectedSku.value?.skuImage) {
+    return [resolveImageUrl(selectedSku.value.skuImage)]
+  }
+  return productMainImages.value
 })
 
 // 计算商品详情图片URL列表
@@ -103,7 +110,7 @@ const allSkuImages = computed(() => {
   const images = product.value.skus
     .filter(sku => sku.skuImage)
     .map(sku => {
-      const fullUrl = sku.skuImage.startsWith('http') ? sku.skuImage : imageBaseUrl + sku.skuImage
+      const fullUrl = resolveImageUrl(sku.skuImage)
       return { url: fullUrl, sku }
     })
     

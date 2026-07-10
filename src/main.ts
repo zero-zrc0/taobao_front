@@ -9,6 +9,21 @@ import { useUserStore } from '@/stores/user'
 import './styles/reset.css'
 import './styles/element-theme.css'
 
+const currentOssOrigin = 'https://taobao-web.oss-cn-beijing.aliyuncs.com/'
+const legacyOssOrigin = 'https://taobao-hqh.oss-cn-beijing.aliyuncs.com/'
+
+window.addEventListener('error', (event) => {
+  const image = event.target
+  if (!(image instanceof HTMLImageElement) || image.dataset.ossFallbackAttempted === 'true') {
+    return
+  }
+
+  if (image.currentSrc.startsWith(currentOssOrigin)) {
+    image.dataset.ossFallbackAttempted = 'true'
+    image.src = legacyOssOrigin + image.currentSrc.substring(currentOssOrigin.length)
+  }
+}, true)
+
 const app = createApp(App)
 const pinia = createPinia()
 app.use(ElementPlus)

@@ -119,7 +119,9 @@ const refreshUserInfo = async () => {
     userStore.setUserInfo(response.data)
     // 更新本地头像URL变量，拼接完整路径
     const baseUrl = import.meta.env.VITE_IMAGE_BASE_URL || ''
-    if (response.data.avatarUrl && baseUrl) {
+    if (response.data.avatarUrl && (response.data.avatarUrl.startsWith('http://') || response.data.avatarUrl.startsWith('https://'))) {
+      avatarUrl.value = response.data.avatarUrl
+    } else if (response.data.avatarUrl && baseUrl) {
       avatarUrl.value = baseUrl + response.data.avatarUrl
     } else {
       avatarUrl.value = response.data.avatarUrl || defaultAvatar

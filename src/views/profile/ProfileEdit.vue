@@ -257,7 +257,9 @@ const changeAvatar = () => {
         // 更新用户信息中的头像URL
         if (response.data?.avatarUrl) {
           const baseUrl = import.meta.env.VITE_IMAGE_BASE_URL || ''
-          const fullAvatarUrl = baseUrl ? baseUrl + response.data.avatarUrl : response.data.avatarUrl
+          const fullAvatarUrl = response.data.avatarUrl.startsWith('http://') || response.data.avatarUrl.startsWith('https://')
+            ? response.data.avatarUrl
+            : baseUrl + response.data.avatarUrl
           
           // 更新用户信息中的头像URL
           userInfo.value.avatar = fullAvatarUrl
@@ -324,7 +326,9 @@ const refreshCurrentUserInfo = async () => {
     
     // 如果有头像URL且设置了基础URL，则拼接完整路径
     const baseUrl = import.meta.env.VITE_IMAGE_BASE_URL || ''
-    if (userData.avatarUrl && baseUrl) {
+    if (userData.avatarUrl && (userData.avatarUrl.startsWith('http://') || userData.avatarUrl.startsWith('https://'))) {
+      userInfo.value.avatar = userData.avatarUrl
+    } else if (userData.avatarUrl && baseUrl) {
       userInfo.value.avatar = baseUrl + userData.avatarUrl
     }
   } catch (error) {
