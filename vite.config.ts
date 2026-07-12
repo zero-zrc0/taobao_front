@@ -20,8 +20,11 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: 'http://localhost:8085',
-        changeOrigin: true,
-        rewrite: (path) => path
+        changeOrigin: true
+      },
+      '/upload': {
+        target: 'http://localhost:8085/api',
+        changeOrigin: true
       },
       '/oss': {
         target: 'https://taobao-web.oss-cn-beijing.aliyuncs.com',

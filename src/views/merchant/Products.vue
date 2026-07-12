@@ -144,7 +144,7 @@
         <el-form-item label="商品主图">
           <el-upload
             ref="mainImageUpload"
-            action="/api/shop/product/main-image/upload"
+            action="/upload/product/main-image"
             list-type="picture-card"
             :headers="{ Authorization: `Bearer ${authToken}` }"
             :on-success="handleMainImageSuccess"
@@ -166,7 +166,7 @@
         <el-form-item label="商品详情图">
           <el-upload
             ref="detailImageUpload"
-            action="/api/shop/product/detail-image/upload"
+            action="/upload/product/detail-image"
             list-type="picture-card"
             :headers="{ Authorization: `Bearer ${authToken}` }"
             :on-success="handleDetailImageSuccess"
@@ -373,8 +373,16 @@ const loadProducts = async () => {
     const response = await getProductList(pNum, pSize, queryParams)
     if (response.code === 200 && response.data) {
       const data = response.data
-      products.value = Array.isArray(data) ? data : []
-      total.value = products.value.length
+      if (data.list && Array.isArray(data.list)) {
+        products.value = data.list
+        total.value = data.total || 0
+      } else if (Array.isArray(data)) {
+        products.value = data
+        total.value = data.length
+      } else {
+        products.value = []
+        total.value = 0
+      }
     } else {
       products.value = []
       total.value = 0

@@ -18,6 +18,7 @@
           <p>请使用您的账号密码登录</p>
         </div>
 
+        <!--用户提交表单时执行handleLogin方法进行异步登录请求-->
         <form @submit.prevent="handleLogin">
           <!-- 用户名/手机号输入 -->
           <div class="form-group">
@@ -78,13 +79,14 @@ const router = useRouter()
 const userStore = useUserStore()
 
 // 检查是否有重定向参数并显示相应提示
+//组件挂载时检查路由参数,若 redirect=auth-required 则提示需登录
 onMounted(() => {
   if (route.query.redirect === 'auth-required') {
     ElMessage.warning('请先登录后再访问该页面')
   }
 })
 
-// 登录表单数据
+// 定义响应式表单数据
 const loginForm = ref({
   account: '',
   password: ''
