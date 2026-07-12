@@ -256,15 +256,17 @@ const changeAvatar = () => {
         
         // 更新用户信息中的头像URL
         if (response.data?.avatarUrl) {
-          const baseUrl = import.meta.env.VITE_IMAGE_BASE_URL || ''
-          const fullAvatarUrl = baseUrl ? baseUrl + response.data.avatarUrl : response.data.avatarUrl
+          const avatarUrlFromApi = response.data.avatarUrl
+          const fullAvatarUrl = avatarUrlFromApi.startsWith('http://') || avatarUrlFromApi.startsWith('https://')
+            ? avatarUrlFromApi
+            : (import.meta.env.VITE_IMAGE_BASE_URL || '') + avatarUrlFromApi
           
           // 更新用户信息中的头像URL
           userInfo.value.avatar = fullAvatarUrl
           
           // 同时更新用户store中的头像信息
           if (userStore.userInfo) {
-            userStore.userInfo.avatarUrl = response.data.avatarUrl
+            userStore.userInfo.avatarUrl = avatarUrlFromApi
           }
           
           ElMessage.success('头像上传成功！')
@@ -322,10 +324,14 @@ const refreshCurrentUserInfo = async () => {
       email: userData.email || ''
     }
     
-    // 如果有头像URL且设置了基础URL，则拼接完整路径
-    const baseUrl = import.meta.env.VITE_IMAGE_BASE_URL || ''
-    if (userData.avatarUrl && baseUrl) {
-      userInfo.value.avatar = baseUrl + userData.avatarUrl
+    // 处理头像URL，检查是否已经是完整URL
+    if (userData.avatarUrl) {
+      if (userData.avatarUrl.startsWith('http://') || userData.avatarUrl.startsWith('https://')) {
+        userInfo.value.avatar = userData.avatarUrl
+      } else {
+        const baseUrl = import.meta.env.VITE_IMAGE_BASE_URL || ''
+        userInfo.value.avatar = baseUrl ? baseUrl + userData.avatarUrl : userData.avatarUrl
+      }
     }
   } catch (error) {
     console.error('刷新当前页面用户信息失败:', error)

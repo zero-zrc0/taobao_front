@@ -117,12 +117,17 @@ const refreshUserInfo = async () => {
     const response = await getUserInfo()
     // 更新用户store中的用户信息
     userStore.setUserInfo(response.data)
-    // 更新本地头像URL变量，拼接完整路径
-    const baseUrl = import.meta.env.VITE_IMAGE_BASE_URL || ''
-    if (response.data.avatarUrl && baseUrl) {
-      avatarUrl.value = baseUrl + response.data.avatarUrl
+    // 更新本地头像URL变量，检查是否已经是完整URL
+    const avatarUrlFromApi = response.data.avatarUrl
+    if (avatarUrlFromApi) {
+      if (avatarUrlFromApi.startsWith('http://') || avatarUrlFromApi.startsWith('https://')) {
+        avatarUrl.value = avatarUrlFromApi
+      } else {
+        const baseUrl = import.meta.env.VITE_IMAGE_BASE_URL || ''
+        avatarUrl.value = baseUrl ? baseUrl + avatarUrlFromApi : avatarUrlFromApi
+      }
     } else {
-      avatarUrl.value = response.data.avatarUrl || defaultAvatar
+      avatarUrl.value = defaultAvatar
     }
     
     // 更新订单统计数据

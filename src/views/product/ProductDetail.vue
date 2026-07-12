@@ -50,43 +50,59 @@ const selectedSku = computed(() => {
   return matchedSku || null
 })
 
-// 计算完整的图片URL列表（只包含当前选中SKU的图片）
-const fullImages = computed(() => {
-  // 如果没有选中的SKU，返回空数组
-  if (!selectedSku.value || !selectedSku.value.skuImage) {
-    return []
+// 拼接图片URL（处理路径格式不一致的问题）
+const buildImageUrl = (imagePath: string): string => {
+  if (!imagePath) return ''
+  
+  // 如果已经是完整URL，直接返回
+  if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+    return imagePath
   }
   
-  // 只获取当前选中SKU的图片
-  const skuImage = selectedSku.value.skuImage
+  // 移除路径开头的斜杠，避免双斜杠
+  const cleanPath = imagePath.startsWith('/') ? imagePath.substring(1) : imagePath
   
-  // 拼接完整URL
-  const fullUrl = skuImage.startsWith('http') ? skuImage : imageBaseUrl + skuImage
+  // 拼接基础URL
+  return `${imageBaseUrl}${cleanPath}`
+}
+
+// 计算完整的图片URL列表
+const fullImages = computed(() => {
+  // 如果选中的SKU有图片，优先使用SKU图片
+  if (selectedSku.value && selectedSku.value.skuImage) {
+    const url = buildImageUrl(selectedSku.value.skuImage)
+    console.log('SKU图片URL:', url)
+    return url ? [url] : []
+  }
   
-  // 返回包含单张图片的数组，以保持与原代码的一致性
-  return [fullUrl]
+  // 如果没有SKU图片，回退到商品主图（mainImages）
+  try {
+    const mainImagesArray = JSON.parse(product.value.mainImages || '[]')
+    if (Array.isArray(mainImagesArray) && mainImagesArray.length > 0) {
+      const urls = mainImagesArray
+        .map(imagePath => buildImageUrl(imagePath))
+        .filter(url => url !== '')
+      console.log('主图URL列表:', urls)
+      return urls
+    }
+  } catch (e) {
+    console.warn('解析商品主图失败:', e)
+  }
+  
+  return []
 })
 
 // 计算商品详情图片URL列表
 const detailImages = computed(() => {
   try {
-    // 解析detailImages字符串为数组
     const imagesArray = JSON.parse(product.value.detailImages || '[]')
-    
-    // 如果不是数组，返回空数组
     if (!Array.isArray(imagesArray)) {
       return []
     }
     
-    // 生成完整的图片URL列表
-    return imagesArray.map(imagePath => {
-      // 如果imagePath已经是完整URL，则直接返回
-      if (imagePath && (imagePath.startsWith('http://') || imagePath.startsWith('https://'))) {
-        return imagePath
-      }
-      // 否则拼接基础URL
-      return imagePath ? `${imageBaseUrl}/${imagePath}` : ''
-    }).filter(url => url !== '') // 过滤掉空URL
+    return imagesArray
+      .map(imagePath => buildImageUrl(imagePath))
+      .filter(url => url !== '')
   } catch (e) {
     console.warn('解析商品详情图片失败:', e)
     return []
@@ -95,32 +111,48 @@ const detailImages = computed(() => {
 
 // 获取所有SKU的图片用于缩略图展示
 const allSkuImages = computed(() => {
-  if (!product.value.skus || product.value.skus.length === 0) return []
-  
-  // 收集所有SKU的图片，去重
-  const images = product.value.skus
-    .filter(sku => sku.skuImage)
-    .map(sku => {
-      const fullUrl = sku.skuImage.startsWith('http') ? sku.skuImage : imageBaseUrl + sku.skuImage
-      return { url: fullUrl, sku }
-    })
+  // 如果有SKU且SKU有图片，使用SKU图片
+  if (product.value.skus && product.value.skus.length > 0) {
+    const images = product.value.skus
+      .filter(sku => sku.skuImage)
+      .map(sku => ({
+        url: buildImageUrl(sku.skuImage),
+        sku
+      }))
+      
+    const uniqueImages = []
+    const seenUrls = new Set()
     
-  // 去重逻辑：基于URL去重
-  const uniqueImages = []
-  const seenUrls = new Set()
-  
-  for (const image of images) {
-    if (!seenUrls.has(image.url)) {
-      seenUrls.add(image.url)
-      uniqueImages.push(image)
+    for (const image of images) {
+      if (image.url && !seenUrls.has(image.url)) {
+        seenUrls.add(image.url)
+        uniqueImages.push(image)
+      }
+    }
+    
+    if (uniqueImages.length > 0) {
+      return uniqueImages
     }
   }
   
-  return uniqueImages
+  // 如果没有SKU图片，回退到商品主图
+  try {
+    const mainImagesArray = JSON.parse(product.value.mainImages || '[]')
+    if (Array.isArray(mainImagesArray) && mainImagesArray.length > 0) {
+      return mainImagesArray.map((imagePath, index) => ({
+        url: buildImageUrl(imagePath),
+        sku: { skuName: `图片${index + 1}` }
+      })).filter(item => item.url !== '')
+    }
+  } catch (e) {
+    console.warn('解析商品主图失败:', e)
+  }
+  
+  return []
 })
 
 // 商品数据
-const product = ref<Product>({
+const product = ref<Product & { shopName?: string }>({
   id: '',
   name: '',
   price: 0,
@@ -130,7 +162,8 @@ const product = ref<Product>({
   detailImages: '[]',
   categoryId: '',
   categoryName: '',
-  skus: []
+  skus: [],
+  shopName: ''
 })
 
 // 轮播图当前索引
@@ -221,13 +254,20 @@ const buyNow = () => {
   }
   
   // 获取商品图片，优先使用SKU图片，其次是商品主图
-  let productImage = ''
-  if (selectedSku.value.skuImage) {
-    // 如果SKU有图片，使用SKU图片
-    productImage = selectedSku.value.skuImage.startsWith('http') 
-      ? selectedSku.value.skuImage 
-      : imageBaseUrl + selectedSku.value.skuImage
-  } 
+    let productImage = ''
+    if (selectedSku.value.skuImage) {
+      productImage = buildImageUrl(selectedSku.value.skuImage)
+    } else {
+      // 如果SKU没有图片，使用主图第一张
+      try {
+        const mainImagesArray = JSON.parse(product.value.mainImages || '[]')
+        if (Array.isArray(mainImagesArray) && mainImagesArray.length > 0) {
+          productImage = buildImageUrl(mainImagesArray[0])
+        }
+      } catch (e) {
+        console.warn('解析商品主图失败:', e)
+      }
+    } 
   
   // 准备要传递给结算页面的商品信息
   const checkoutItem = {
@@ -303,7 +343,8 @@ const fetchProductData = async () => {
       detailImages: productData.detailImages || '[]', // 保留原始的detailImages字符串
       categoryId: productData.categoryId?.toString() || '',
       categoryName: '', // 需要根据categoryId获取分类名称
-      skus: productData.skus || []
+      skus: productData.skus || [],
+      shopName: productData.shopName || ''
     }
     
     // 更新规格选项
@@ -398,6 +439,13 @@ onMounted(() => {
     <section class="product-info">
       <!-- 商品标题 -->
       <h1 class="product-title">{{ product.name || '商品名称加载中...' }}</h1>
+      
+      <!-- 店铺信息 -->
+      <div v-if="product.shopName" class="shop-info">
+        <span class="shop-icon">🏪</span>
+        <span class="shop-name">{{ product.shopName }}</span>
+        <span class="shop-tag">店铺</span>
+      </div>
       
       <!-- 价格区域 -->
       <div class="price-section">
@@ -614,8 +662,38 @@ onMounted(() => {
       font-size: 20px;
       font-weight: 500;
       color: #333333;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
       line-height: 1.4;
+    }
+    
+    .shop-info {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      padding: 8px 12px;
+      background-color: #f5f5f5;
+      border-radius: 4px;
+      width: fit-content;
+      
+      .shop-icon {
+        font-size: 16px;
+        margin-right: 6px;
+      }
+      
+      .shop-name {
+        font-size: 14px;
+        color: #ff5021;
+        font-weight: 500;
+        margin-right: 8px;
+      }
+      
+      .shop-tag {
+        font-size: 12px;
+        color: #999;
+        background-color: #fff;
+        padding: 2px 6px;
+        border-radius: 2px;
+      }
     }
     
     .price-section {
@@ -816,6 +894,9 @@ onMounted(() => {
       
       .detail-images {
         margin-bottom: 30px;
+        width: 66.67%;
+        margin-left: auto;
+        margin-right: auto;
         
         .detail-image {
           width: 100%;

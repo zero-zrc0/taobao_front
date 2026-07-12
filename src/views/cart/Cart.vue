@@ -30,8 +30,9 @@ const getFullImageUrl = (imagePath: string) => {
   if (imagePath.startsWith('http')) {
     return imagePath;
   }
-  // 添加基础URL前缀
-  return IMAGE_BASE_URL + imagePath;
+  const trimmedPath = imagePath.startsWith('/') ? imagePath.slice(1) : imagePath
+  const baseUrl = IMAGE_BASE_URL.endsWith('/') ? IMAGE_BASE_URL.slice(0, -1) : IMAGE_BASE_URL
+  return `${baseUrl}/${trimmedPath}`
 };
 
 // 获取购物车列表
