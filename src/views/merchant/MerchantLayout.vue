@@ -118,10 +118,8 @@ const getFullAvatarUrl = (avatarPath: string) => {
     return avatarPath
   }
   
-  const baseUrl = import.meta.env.VITE_IMAGE_BASE_URL || ''
-  const trimmedPath = avatarPath.startsWith('/') ? avatarPath.slice(1) : avatarPath
-  const cleanBaseUrl = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl
-  return `${cleanBaseUrl}/${trimmedPath}`
+  // 相对路径，拼接基础图片URL
+  return `${import.meta.env.VITE_IMAGE_BASE_URL}${avatarPath}`
 }
 
 // 计算属性：完整的头像URL（使用店铺头像）

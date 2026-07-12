@@ -178,16 +178,15 @@ export const deleteSku = (skuId: number): Promise<ShopResponse<string>> => {
  */
 export const uploadSkuImage = (skuImageFile: File): Promise<ShopResponse<string>> => {
   const formData = new FormData()
-  formData.append('file', skuImageFile)
+  formData.append('skuImage', skuImageFile)
   
   return request({
-    url: '/upload',
+    url: '/api/product/sku/image/upload',
     method: 'POST',
     data: formData,
     headers: {
       'Content-Type': 'multipart/form-data'
-    },
-    baseURL: ''
+    }
   })
 }
 

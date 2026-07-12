@@ -149,13 +149,12 @@ const loading = ref(false)
 
 // 获取图片完整URL
 const getImageUrl = (imagePath: string) => {
-  if (!imagePath) return ''
-  if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+  // 如果imagePath已经是完整URL，则直接返回
+  if (imagePath && (imagePath.startsWith('http://') || imagePath.startsWith('https://'))) {
     return imagePath
   }
-  const trimmedPath = imagePath.startsWith('/') ? imagePath.slice(1) : imagePath
-  const baseUrl = IMAGE_BASE_URL.endsWith('/') ? IMAGE_BASE_URL.slice(0, -1) : IMAGE_BASE_URL
-  return `${baseUrl}/${trimmedPath}`
+  // 否则拼接基础URL
+  return imagePath ? `${IMAGE_BASE_URL}/${imagePath}` : ''
 }
 
 // 订单状态映射 (适配新的API状态值)
@@ -224,7 +223,7 @@ const fetchOrders = async () => {
                 spec: item.skuType || '默认规格',
                 price: item.price || 0,
                 quantity: item.quantity || 0,
-                image: getImageUrl(item.skuImage || item.mainImages) || ''
+                image: getImageUrl(item.skuImage || item.image) || 'https://via.placeholder.com/80x80' // 使用占位图或真实图片
               }))
             : [],
           address: order.shippingAddress || order.address || '',

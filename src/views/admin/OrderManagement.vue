@@ -215,7 +215,7 @@ const getImageUrl = (imagePath: string) => {
   }
   
   // 处理路径格式，避免双斜杠问题
-  const baseUrl = import.meta.env.VITE_IMAGE_BASE_URL || 'https://taobao-web.oss-cn-beijing.aliyuncs.com'
+  const baseUrl = import.meta.env.VITE_IMAGE_BASE_URL || 'https://taobao-hqh.oss-cn-beijing.aliyuncs.com'
   
   // 确保baseUrl以斜杠结尾，imagePath不以斜杠开头
   const cleanBaseUrl = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl

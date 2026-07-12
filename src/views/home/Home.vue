@@ -332,7 +332,7 @@ const handleCategoryClick = async (category: { id: number; name: string }) => {
       <section class="categories">
         <h2>商品分类</h2>
         <div class="category-list">
-          <div class="category-item" :class="{ active: currentCategory?.id === category.id }" v-for="category in categories" :key="category.id" @click="handleCategoryClick(category)">
+          <div class="category-item" v-for="category in categories" :key="category.id" @click="handleCategoryClick(category)">
             {{ category.name }}
           </div>
         </div>
@@ -623,12 +623,6 @@ $white: #fff;
           &:hover {
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
             background-color: #f5f5f5;  // 悬停背景色
-          }
-          
-          &.active {
-            background-color: #ff4400;  // 淘宝橙色
-            color: #ffffff;
-            border-color: #ff4400;
           }
         }
       }

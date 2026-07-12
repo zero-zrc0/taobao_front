@@ -38,13 +38,12 @@ export const uploadToOss = (params: OssUploadParams): Promise<ShopResponse<OssUp
   }
   
   return request({
-    url: '/upload',
+    url: '/api/oss/upload',
     method: 'POST',
     data: formData,
     headers: {
       'Content-Type': 'multipart/form-data'
-    },
-    baseURL: ''
+    }
   })
 }
 
